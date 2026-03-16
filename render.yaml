@@ -22,3 +22,19 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.0
+
+  # ── 3. Streamlit AI Agent (Conversational Analytics) ─────────────────────────
+  - type: web
+    name: ln-carbon-tracker-agent
+    runtime: python
+    rootDir: carbon_tracker_agent
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: BACKEND_FASTAPI_URL
+        fromService:
+          type: web
+          name: ln-carbon-tracker-fastapi
+          property: host

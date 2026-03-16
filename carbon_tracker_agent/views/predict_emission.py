@@ -1,5 +1,6 @@
 import streamlit as st
 import requests
+import os
 
 def show():
     st.title("🚗 Predict Emission")
@@ -28,7 +29,8 @@ def show():
             "vehicle_number": vehicle_number.strip()
         }
         
-        api_url = "http://localhost:8000/predict-emission"
+        backend_url = os.getenv("BACKEND_FASTAPI_URL", "http://localhost:8000")
+        api_url = f"{backend_url}/predict-emission"
         
         with st.spinner("Predicting emission..."):
             try:
