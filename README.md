@@ -79,7 +79,7 @@ node server.js
 **API URL**
 
 ```
-http://localhost:3000
+http://localhost:5000
 ```
 
 ---
@@ -88,10 +88,11 @@ http://localhost:3000
 
 Handles **carbon emission prediction** using the trained machine learning model.
 
-Run from the **project root directory**:
+### Run from the **backend directory**:
 
 ```bash
-uvicorn backend.src.api.carbon_api:app --port 8000
+cd backend
+uvicorn src.api.main:app --port 8000
 ```
 
 **API URL**
@@ -156,7 +157,7 @@ http://localhost:8501
 * Ensure **all four services are running simultaneously**.
 * If the frontend cannot fetch data, confirm:
 
-  * Backend is running on **port 3000**
+  * Backend is running on **port 5000**
   * FastAPI is running on **port 8000**
 * Restart services after major code changes.
 

@@ -1,8 +1,16 @@
 import pandas as pd
 import numpy as np
 from datetime import datetime, timedelta
-from .emissions import calculate_emissions
+try:
+    from .emissions import calculate_emissions
+except ImportError:
+    from emissions import calculate_emissions
 import os
+import sys
+
+# Ensure we can import from local directory if needed
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
 
 LANES = [
     ("Mumbai", "Delhi", 1421),
@@ -82,3 +90,11 @@ def generate_mock_data(num_records=100, output_dir="data"):
     lane_summary.to_csv(f"{output_dir}/carbon_tracker_lane_summary.csv", index=False)
     
     return df, lane_summary
+    
+if __name__ == "__main__":
+    # Create data directory relative to the script location if needed
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    data_path = os.path.join(base_dir, "data")
+    print(f"Generating mock data in {data_path}...")
+    generate_mock_data(500, output_dir=data_path)
+    print("Data generation complete!")
