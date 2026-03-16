@@ -1,0 +1,11 @@
+pandas
+numpy
+scikit-learn
+fastapi
+uvicorn
+joblib
+openpyxl
+streamlit
+plotly
+geopy 
+requests
